@@ -1,0 +1,24 @@
+digraph G {
+graph [fontname="DejaVu Sans", rankdir=LR, nodesep=0.35, ranksep=0.9, pad=0.3, bgcolor="white"];
+node [shape=plaintext, fontname="DejaVu Sans", fontsize=11];
+edge [color="#333333", arrowhead=none, penwidth=1.3];
+
+p [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8E1" COLOR="#7A5C00"><TR><TD><B><U>principal: Principal</U></B></TD></TR></TABLE>>];
+v [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F1FB" COLOR="#1F4E79"><TR><TD><B><U>miVentanaPrincipal: VentanaPrincipal</U></B></TD></TR></TABLE>>];
+p -> v;
+wCilindro [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F1FB" COLOR="#1F4E79"><TR><TD><B><U>ventanaCilindro: VentanaCilindro</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">tipo = TipoFigura.CILINDRO</TD></TR></TABLE>>];
+fCilindro [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF6EC" COLOR="#2E6B3A"><TR><TD><B><U>cilindro: Cilindro</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">radio = 2.0</TD></TR><TR><TD ALIGN="LEFT">altura = 4.0</TD></TR><TR><TD ALIGN="LEFT">volumen = 50.27</TD></TR><TR><TD ALIGN="LEFT">superficie = 75.40</TD></TR></TABLE>>];
+v -> wCilindro; wCilindro -> fCilindro;
+wEsfera [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F1FB" COLOR="#1F4E79"><TR><TD><B><U>ventanaEsfera: VentanaEsfera</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">tipo = TipoFigura.ESFERA</TD></TR></TABLE>>];
+fEsfera [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF6EC" COLOR="#2E6B3A"><TR><TD><B><U>esfera: Esfera</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">radio = 1.5</TD></TR><TR><TD ALIGN="LEFT">volumen = 14.14</TD></TR><TR><TD ALIGN="LEFT">superficie = 28.27</TD></TR></TABLE>>];
+v -> wEsfera; wEsfera -> fEsfera;
+wPiramide [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F1FB" COLOR="#1F4E79"><TR><TD><B><U>ventanaPiramide: VentanaPiramide</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">tipo = TipoFigura.PIRAMIDE</TD></TR></TABLE>>];
+fPiramide [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF6EC" COLOR="#2E6B3A"><TR><TD><B><U>piramide: Piramide</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">base = 6.0</TD></TR><TR><TD ALIGN="LEFT">altura = 4.0</TD></TR><TR><TD ALIGN="LEFT">apotema = 5.0</TD></TR><TR><TD ALIGN="LEFT">volumen = 48.0</TD></TR><TR><TD ALIGN="LEFT">superficie = 96.0</TD></TR></TABLE>>];
+v -> wPiramide; wPiramide -> fPiramide;
+wCubo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F1FB" COLOR="#1F4E79"><TR><TD><B><U>ventanaCubo: VentanaCubo</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">tipo = TipoFigura.CUBO</TD></TR></TABLE>>];
+fCubo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF6EC" COLOR="#2E6B3A"><TR><TD><B><U>cubo: Cubo</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">lado = 3.0</TD></TR><TR><TD ALIGN="LEFT">volumen = 27.0</TD></TR><TR><TD ALIGN="LEFT">superficie = 54.0</TD></TR></TABLE>>];
+v -> wCubo; wCubo -> fCubo;
+wPrisma [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F1FB" COLOR="#1F4E79"><TR><TD><B><U>ventanaPrisma: VentanaPrisma</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">tipo = TipoFigura.PRISMA</TD></TR></TABLE>>];
+fPrisma [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF6EC" COLOR="#2E6B3A"><TR><TD><B><U>prisma: Prisma</U></B></TD></TR><HR/><TR><TD ALIGN="LEFT">largo = 5.0</TD></TR><TR><TD ALIGN="LEFT">ancho = 3.0</TD></TR><TR><TD ALIGN="LEFT">altura = 2.0</TD></TR><TR><TD ALIGN="LEFT">volumen = 30.0</TD></TR><TR><TD ALIGN="LEFT">superficie = 62.0</TD></TR></TABLE>>];
+v -> wPrisma; wPrisma -> fPrisma;
+}

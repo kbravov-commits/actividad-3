@@ -1,0 +1,65 @@
+digraph G {
+graph [fontname="DejaVu Sans", fontsize=13, nodesep=0.7, ranksep=0.75, pad=0.3, bgcolor="white", newrank=true, ordering=out];
+node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#333333", arrowsize=0.8];
+
+subgraph cluster_pkg { label="notas"; labeljust=l; style="rounded"; color="#555555"; fontsize=14;
+Principal [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#FFF8E1" COLOR="#7A5C00">
+<TR><TD><B>Principal</B></TD></TR>
+<HR/>
+<TR><TD> </TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT"><U>+main(String[] args)</U></TD></TR>
+</TABLE>>];
+Ventana [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>VentanaPrincipal</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT"><U>-FORMATO_DOS, FORMATO_NOTA: DecimalFormat</U></TD></TR>
+<TR><TD ALIGN="LEFT">-contenedor: Container</TD></TR>
+<TR><TD ALIGN="LEFT">-camposNotas: JTextField[]</TD></TR>
+<TR><TD ALIGN="LEFT">-calcular, limpiar: JButton</TD></TR>
+<TR><TD ALIGN="LEFT">-promedio, desviacion, mayor, menor: JLabel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+VentanaPrincipal()</TD></TR>
+<TR><TD ALIGN="LEFT">-inicio()</TD></TR>
+<TR><TD ALIGN="LEFT">-crearPanelNotas(): JComponent</TD></TR>
+<TR><TD ALIGN="LEFT">-crearPanelResultados(): JComponent</TD></TR>
+<TR><TD ALIGN="LEFT">-crearResultado(String titulo, JLabel valor): JPanel</TD></TR>
+<TR><TD ALIGN="LEFT">+actionPerformed(ActionEvent evento)</TD></TR>
+<TR><TD ALIGN="LEFT">-calcularNotas()</TD></TR>
+<TR><TD ALIGN="LEFT">-esNumero(String texto): boolean</TD></TR>
+<TR><TD ALIGN="LEFT">-marcarCampo(JTextField campo, boolean conError)</TD></TR>
+<TR><TD ALIGN="LEFT">-mostrarResultadosVacios()</TD></TR>
+</TABLE>>];
+Notas [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#EAF6EC" COLOR="#2E6B3A">
+<TR><TD><B>Notas</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT"><U>+CANTIDAD_NOTAS: int = 5</U></TD></TR>
+<TR><TD ALIGN="LEFT"><U>+NOTA_MINIMA: double = 0.0</U></TD></TR>
+<TR><TD ALIGN="LEFT"><U>+NOTA_MAXIMA: double = 5.0</U></TD></TR>
+<TR><TD ALIGN="LEFT">-listaNotas: double[]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+Notas()</TD></TR>
+<TR><TD ALIGN="LEFT">+setNota(int posicion, double nota)</TD></TR>
+<TR><TD ALIGN="LEFT">+getNota(int posicion): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularPromedio(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularDesviacion(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularMenor(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularMayor(): double</TD></TR>
+</TABLE>>];
+Tema [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" BGCOLOR="#FFF8E1" COLOR="#7A5C00"><TR><TD>«utility»</TD></TR><TR><TD><B>Tema</B></TD></TR></TABLE>>];
+NotaTema [shape=note, fontsize=9.5, style=filled, fillcolor="#FFFDE7", color="#9E9D24", label="Tema agrupa los colores, las fuentes\ly los componentes con estilo\l(métodos estáticos)\l"];
+}
+JFrame [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="5" BGCOLOR="#EEEEEE" COLOR="#777777"><TR><TD><B>JFrame</B></TD></TR></TABLE>>];
+ActionListener [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="5" BGCOLOR="#EEEEEE" COLOR="#777777"><TR><TD><FONT POINT-SIZE="9">«interface»</FONT></TD></TR><TR><TD><B>ActionListener</B></TD></TR></TABLE>>];
+{ rank=same; JFrame; ActionListener; }
+{ rank=same; Principal; Ventana; }
+{ rank=same; Tema; Notas; }
+JFrame -> ActionListener [style=invis]; Principal -> Ventana [style=invis]; Tema -> Notas [style=invis];
+JFrame -> Ventana [dir=back, arrowtail=empty, arrowsize=1.2];
+ActionListener -> Ventana [dir=back, arrowtail=empty, style=dashed, arrowsize=1.2];
+Principal -> Ventana [arrowhead=vee, taillabel="1", headlabel="1", labeldistance=1.8, label="-miVentanaPrincipal", constraint=false];
+Ventana -> Notas [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«create»"];
+Ventana -> Tema [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«use»"];
+NotaTema -> Tema [style=dashed, arrowhead=none, color="#9E9D24", constraint=false]; { rank=same; Tema; NotaTema; } NotaTema -> Tema [style=invis];
+}

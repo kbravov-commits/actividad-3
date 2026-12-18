@@ -1,0 +1,248 @@
+digraph G {
+graph [fontname="DejaVu Sans", fontsize=13, nodesep=0.7, ranksep=0.75, pad=0.3, bgcolor="white", newrank=true, ordering=out];
+node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#333333", arrowsize=0.8];
+
+subgraph cluster_pkg { label="figuras"; labeljust=l; style="rounded"; color="#555555"; fontsize=14;
+Principal [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#FFF8E1" COLOR="#7A5C00">
+<TR><TD><B>Principal</B></TD></TR>
+<HR/>
+<TR><TD> </TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT"><U>+main(String[] args)</U></TD></TR>
+</TABLE>>];
+VP [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>VentanaPrincipal</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">-contenedor: Container</TD></TR>
+<TR><TD ALIGN="LEFT">-cilindro, esfera, piramide,</TD></TR>
+<TR><TD ALIGN="LEFT">  cubo, prisma: JButton</TD></TR>
+<TR><TD ALIGN="LEFT">-ventanaCilindro: VentanaCilindro</TD></TR>
+<TR><TD ALIGN="LEFT">-ventanaEsfera: VentanaEsfera</TD></TR>
+<TR><TD ALIGN="LEFT">-ventanaPiramide: VentanaPiramide</TD></TR>
+<TR><TD ALIGN="LEFT">-ventanaCubo: VentanaCubo</TD></TR>
+<TR><TD ALIGN="LEFT">-ventanaPrisma: VentanaPrisma</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+VentanaPrincipal()</TD></TR>
+<TR><TD ALIGN="LEFT">-inicio()</TD></TR>
+<TR><TD ALIGN="LEFT">-crearBotonFigura(TipoFigura tipo): JButton</TD></TR>
+<TR><TD ALIGN="LEFT">+actionPerformed(ActionEvent evento)</TD></TR>
+</TABLE>>];
+VF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><FONT POINT-SIZE="9">«abstract»</FONT></TD></TR>
+<TR><TD><B><I>VentanaFigura</I></B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT"><U>-FORMATO: DecimalFormat</U></TD></TR>
+<TR><TD ALIGN="LEFT">-tipo: TipoFigura</TD></TR>
+<TR><TD ALIGN="LEFT">-medidas: String[]</TD></TR>
+<TR><TD ALIGN="LEFT">-contenedor: Container</TD></TR>
+<TR><TD ALIGN="LEFT">-campos: JTextField[]</TD></TR>
+<TR><TD ALIGN="LEFT">-calcular, limpiar: JButton</TD></TR>
+<TR><TD ALIGN="LEFT">-volumen, superficie: JLabel</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»#VentanaFigura(JFrame propietario,</TD></TR>
+<TR><TD ALIGN="LEFT">      TipoFigura tipo, String[] medidas,</TD></TR>
+<TR><TD ALIGN="LEFT">      String formulaVolumen, String formulaSuperficie)</TD></TR>
+<TR><TD ALIGN="LEFT"><I>#crearFigura(double[] valores): FiguraGeometrica</I></TD></TR>
+<TR><TD ALIGN="LEFT">-inicio(String formulaVolumen, String formulaSuperficie)</TD></TR>
+<TR><TD ALIGN="LEFT">-crearPanelImagen(String formulaVolumen,</TD></TR>
+<TR><TD ALIGN="LEFT">      String formulaSuperficie): JComponent</TD></TR>
+<TR><TD ALIGN="LEFT">-crearPanelMedidas(): JComponent</TD></TR>
+<TR><TD ALIGN="LEFT">-crearPanelResultados(): JComponent</TD></TR>
+<TR><TD ALIGN="LEFT">-crearResultado(String titulo, JLabel valor): JPanel</TD></TR>
+<TR><TD ALIGN="LEFT">+actionPerformed(ActionEvent evento)</TD></TR>
+<TR><TD ALIGN="LEFT">-calcularFigura()</TD></TR>
+<TR><TD ALIGN="LEFT">-leerMedidas(): double[]</TD></TR>
+</TABLE>>];
+FG [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#EAF6EC" COLOR="#2E6B3A">
+<TR><TD><FONT POINT-SIZE="9">«abstract»</FONT></TD></TR>
+<TR><TD><B><I>FiguraGeometrica</I></B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">-volumen: double</TD></TR>
+<TR><TD ALIGN="LEFT">-superficie: double</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">#setVolumen(double volumen)</TD></TR>
+<TR><TD ALIGN="LEFT">#setSuperficie(double superficie)</TD></TR>
+<TR><TD ALIGN="LEFT">+getVolumen(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+getSuperficie(): double</TD></TR>
+<TR><TD ALIGN="LEFT"><I>+calcularVolumen(): double</I></TD></TR>
+<TR><TD ALIGN="LEFT"><I>+calcularSuperficie(): double</I></TD></TR>
+<TR><TD ALIGN="LEFT"><U>#validarMedida(double valor, String nombre)</U></TD></TR>
+</TABLE>>];
+Icono [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>IconoFigura</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT"><U>-BORDE, CARA_CLARA, CARA_MEDIA,</U></TD></TR>
+<TR><TD ALIGN="LEFT"><U>  CARA_OSCURA, COTA: Color</U></TD></TR>
+<TR><TD ALIGN="LEFT">-tipo: TipoFigura</TD></TR>
+<TR><TD ALIGN="LEFT">-tamano: int</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+IconoFigura(TipoFigura tipo, int tamano)</TD></TR>
+<TR><TD ALIGN="LEFT">+getIconWidth(): int</TD></TR>
+<TR><TD ALIGN="LEFT">+getIconHeight(): int</TD></TR>
+<TR><TD ALIGN="LEFT">+paintIcon(Component c, Graphics g, int x, int y)</TD></TR>
+<TR><TD ALIGN="LEFT">-dibujarCilindro(Graphics2D g)</TD></TR>
+<TR><TD ALIGN="LEFT">-dibujarEsfera(Graphics2D g)</TD></TR>
+<TR><TD ALIGN="LEFT">-dibujarPiramide(Graphics2D g)</TD></TR>
+<TR><TD ALIGN="LEFT">-dibujarCaja(Graphics2D g, double ancho, double alto,</TD></TR>
+<TR><TD ALIGN="LEFT">      double dx, double dy, String largo,</TD></TR>
+<TR><TD ALIGN="LEFT">      String fondo, String altura)</TD></TR>
+<TR><TD ALIGN="LEFT">-conCotas(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT">-p(double v): double</TD></TR>
+<TR><TD ALIGN="LEFT">-linea(double grosor): Stroke</TD></TR>
+<TR><TD ALIGN="LEFT">-linea(double[] a, double[] b): Line2D</TD></TR>
+<TR><TD ALIGN="LEFT">-poligono(double[]... puntos): Path2D</TD></TR>
+<TR><TD ALIGN="LEFT">-oculta(Graphics2D g, Shape forma)</TD></TR>
+<TR><TD ALIGN="LEFT">-cota(Graphics2D g, double x1, double y1, double x2,</TD></TR>
+<TR><TD ALIGN="LEFT">      double y2, String letra, double dx, double dy)</TD></TR>
+<TR><TD ALIGN="LEFT">-etiqueta(Graphics2D g, String letra, double x, double y)</TD></TR>
+</TABLE>>];
+Tipo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#FCECEC" COLOR="#8B1E1E">
+<TR><TD>«enumeration»</TD></TR>
+<TR><TD><B>TipoFigura</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">CILINDRO</TD></TR>
+<TR><TD ALIGN="LEFT">ESFERA</TD></TR>
+<TR><TD ALIGN="LEFT">PIRAMIDE</TD></TR>
+<TR><TD ALIGN="LEFT">CUBO</TD></TR>
+<TR><TD ALIGN="LEFT">PRISMA</TD></TR>
+<TR><TD ALIGN="LEFT">-nombre: String</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»-TipoFigura(String nombre)</TD></TR>
+<TR><TD ALIGN="LEFT">+getNombre(): String</TD></TR>
+<TR><TD ALIGN="LEFT">+toString(): String</TD></TR>
+</TABLE>>];
+Tema [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" BGCOLOR="#FFF8E1" COLOR="#7A5C00"><TR><TD>«utility»</TD></TR><TR><TD><B>Tema</B></TD></TR></TABLE>>];
+NotaTema [shape=note, fontsize=9.5, style=filled, fillcolor="#FFFDE7", color="#9E9D24", label="Tema agrupa los colores, las fuentes\ly los componentes con estilo\l(métodos estáticos)\l"];
+Cilindro [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#EAF6EC" COLOR="#2E6B3A">
+<TR><TD><B>Cilindro</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">-radio: double</TD></TR>
+<TR><TD ALIGN="LEFT">-altura: double</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+Cilindro(double radio, double altura)</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularVolumen(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularSuperficie(): double</TD></TR>
+</TABLE>>];
+VCilindro [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>VentanaCilindro</B></TD></TR>
+<HR/>
+<TR><TD> </TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+VentanaCilindro(JFrame propietario)</TD></TR>
+<TR><TD ALIGN="LEFT">#crearFigura(double[] valores): FiguraGeometrica</TD></TR>
+</TABLE>>];
+Esfera [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#EAF6EC" COLOR="#2E6B3A">
+<TR><TD><B>Esfera</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">-radio: double</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+Esfera(double radio)</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularVolumen(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularSuperficie(): double</TD></TR>
+</TABLE>>];
+VEsfera [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>VentanaEsfera</B></TD></TR>
+<HR/>
+<TR><TD> </TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+VentanaEsfera(JFrame propietario)</TD></TR>
+<TR><TD ALIGN="LEFT">#crearFigura(double[] valores): FiguraGeometrica</TD></TR>
+</TABLE>>];
+Piramide [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#EAF6EC" COLOR="#2E6B3A">
+<TR><TD><B>Piramide</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">-base: double</TD></TR>
+<TR><TD ALIGN="LEFT">-altura: double</TD></TR>
+<TR><TD ALIGN="LEFT">-apotema: double</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+Piramide(double base, double altura,</TD></TR>
+<TR><TD ALIGN="LEFT">      double apotema)</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularVolumen(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularSuperficie(): double</TD></TR>
+</TABLE>>];
+VPiramide [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>VentanaPiramide</B></TD></TR>
+<HR/>
+<TR><TD> </TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+VentanaPiramide(JFrame propietario)</TD></TR>
+<TR><TD ALIGN="LEFT">#crearFigura(double[] valores): FiguraGeometrica</TD></TR>
+</TABLE>>];
+Cubo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#EAF6EC" COLOR="#2E6B3A">
+<TR><TD><B>Cubo</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">-lado: double</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+Cubo(double lado)</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularVolumen(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularSuperficie(): double</TD></TR>
+</TABLE>>];
+VCubo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>VentanaCubo</B></TD></TR>
+<HR/>
+<TR><TD> </TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+VentanaCubo(JFrame propietario)</TD></TR>
+<TR><TD ALIGN="LEFT">#crearFigura(double[] valores): FiguraGeometrica</TD></TR>
+</TABLE>>];
+Prisma [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#EAF6EC" COLOR="#2E6B3A">
+<TR><TD><B>Prisma</B></TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">-largo: double</TD></TR>
+<TR><TD ALIGN="LEFT">-ancho: double</TD></TR>
+<TR><TD ALIGN="LEFT">-altura: double</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+Prisma(double largo, double ancho,</TD></TR>
+<TR><TD ALIGN="LEFT">      double altura)</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularVolumen(): double</TD></TR>
+<TR><TD ALIGN="LEFT">+calcularSuperficie(): double</TD></TR>
+</TABLE>>];
+VPrisma [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#E8F1FB" COLOR="#1F4E79">
+<TR><TD><B>VentanaPrisma</B></TD></TR>
+<HR/>
+<TR><TD> </TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT">«constructor»+VentanaPrisma(JFrame propietario)</TD></TR>
+<TR><TD ALIGN="LEFT">#crearFigura(double[] valores): FiguraGeometrica</TD></TR>
+</TABLE>>];
+}
+JFrame [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="5" BGCOLOR="#EEEEEE" COLOR="#777777"><TR><TD><B>JFrame</B></TD></TR></TABLE>>];
+ActionListener [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="5" BGCOLOR="#EEEEEE" COLOR="#777777"><TR><TD><FONT POINT-SIZE="9">«interface»</FONT></TD></TR><TR><TD><B>ActionListener</B></TD></TR></TABLE>>];
+JDialog [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="5" BGCOLOR="#EEEEEE" COLOR="#777777"><TR><TD><B>JDialog</B></TD></TR></TABLE>>];
+Icon [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="5" BGCOLOR="#EEEEEE" COLOR="#777777"><TR><TD><FONT POINT-SIZE="9">«interface»</FONT></TD></TR><TR><TD><B>Icon</B></TD></TR></TABLE>>];
+{ rank=same; JFrame; ActionListener; JDialog; Icon; }
+JFrame -> ActionListener -> JDialog -> Icon [style=invis];
+{ rank=same; Principal; VP; VF; Icono; }
+Principal -> VP [style=invis]; VF -> Icono [style=invis];
+{ rank=same; Tema; VCilindro; VEsfera; VPiramide; VCubo; VPrisma; Tipo; }
+Tema -> VCilindro -> VEsfera -> VPiramide -> VCubo -> VPrisma -> Tipo [style=invis];
+{ rank=same; Cilindro; Esfera; Piramide; Cubo; Prisma; }
+Cilindro -> Esfera -> Piramide -> Cubo -> Prisma [style=invis];
+JFrame -> VP [dir=back, arrowtail=empty, arrowsize=1.2];
+ActionListener -> VP [dir=back, arrowtail=empty, style=dashed, arrowsize=1.2];
+JDialog -> VF [dir=back, arrowtail=empty, arrowsize=1.2];
+ActionListener -> VF [dir=back, arrowtail=empty, style=dashed, arrowsize=1.2];
+Icon -> Icono [dir=back, arrowtail=empty, style=dashed, arrowsize=1.2];
+Principal -> VP [arrowhead=vee, taillabel="1", headlabel="1", labeldistance=1.8, label="-miVentanaPrincipal", constraint=false];
+VP -> VF [arrowhead=vee, taillabel="1", headlabel="0..5", labeldistance=1.8, label="una ventana por figura      ", constraint=false];
+VF -> Icono [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", label="«create»", constraint=false];
+Icono -> Tipo [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«use»"];
+VP -> Tema [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«use»"];
+Tema -> NotaTema [style=dashed, arrowhead=none, color="#9E9D24"]; { rank=same; NotaTema; Cilindro; }
+VF -> VCilindro [dir=back, arrowtail=empty, arrowsize=1.2];
+VCilindro -> Cilindro [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«create»"];
+Cilindro -> FG [arrowhead=empty, arrowsize=1.2];
+VF -> VEsfera [dir=back, arrowtail=empty, arrowsize=1.2];
+VEsfera -> Esfera [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«create»"];
+Esfera -> FG [arrowhead=empty, arrowsize=1.2];
+VF -> VPiramide [dir=back, arrowtail=empty, arrowsize=1.2];
+VPiramide -> Piramide [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«create»"];
+Piramide -> FG [arrowhead=empty, arrowsize=1.2];
+VF -> VCubo [dir=back, arrowtail=empty, arrowsize=1.2];
+VCubo -> Cubo [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«create»"];
+Cubo -> FG [arrowhead=empty, arrowsize=1.2];
+VF -> VPrisma [dir=back, arrowtail=empty, arrowsize=1.2];
+VPrisma -> Prisma [style=dashed, arrowhead=vee, color="#666666", fontcolor="#555555", xlabel="«create»"];
+Prisma -> FG [arrowhead=empty, arrowsize=1.2];
+}
